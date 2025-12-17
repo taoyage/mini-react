@@ -5,7 +5,8 @@
 	"main": "index.js",
 	"scripts": {
 		"prepare": "husky",
-		"lint": "npx eslint --cache --ext .ts,.js,.tsx  packages"
+		"lint": "npx eslint --cache --ext .ts,.js,.tsx  packages",
+		"build:dev": "rimraf dist && rollup --bundleConfigAsCjs --config scripts/rollup/react.config.js"
 	},
 	"keywords": [],
 	"author": "",
@@ -15,6 +16,7 @@
 		"@commitlint/cli": "^20.2.0",
 		"@commitlint/config-conventional": "^20.2.0",
 		"@eslint/js": "^9.39.2",
+		"@rollup/plugin-commonjs": "^29.0.0",
 		"commitlint": "^20.2.0",
 		"eslint": "^9.39.2",
 		"eslint-config-prettier": "^10.1.8",
@@ -23,7 +25,14 @@
 		"husky": "^9.1.7",
 		"lint-staged": "^16.2.7",
 		"prettier": "^3.7.4",
+		"rimraf": "^6.1.2",
 		"rollup": "^4.53.4",
+		"rollup-plugin-generate-package-json": "^3.2.0",
+		"rollup-plugin-typescript2": "^0.36.0",
 		"typescript-eslint": "^8.49.0"
+	},
+	"dependencies": {
+		"index": "link:../../../Library/pnpm/global/5/node_modules/index",
+		"react": "link:../../../Library/pnpm/global/5/node_modules/react"
 	}
 }

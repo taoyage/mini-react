@@ -1,2 +1,6 @@
 packages:
-  - 'packages/*'
+  - packages/*
+
+overrides:
+  index: link:../../../Library/pnpm/global/5/node_modules/index
+  react: link:../../../Library/pnpm/global/5/node_modules/react

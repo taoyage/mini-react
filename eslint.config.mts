@@ -5,12 +5,15 @@ import { defineConfig } from 'eslint/config';
 import eslintPluginPrettierRecommended from 'eslint-plugin-prettier/recommended';
 
 export default defineConfig([
+	eslintPluginPrettierRecommended,
+	tseslint.configs.recommended,
 	{
 		files: ['**/*.{js,mjs,cjs,ts,mts,cts}'],
 		plugins: { js },
 		extends: ['js/recommended'],
-		languageOptions: { globals: globals.node }
-	},
-	eslintPluginPrettierRecommended,
-	tseslint.configs.recommended
+		languageOptions: { globals: globals.node },
+		rules: {
+			'@typescript-eslint/no-explicit-any': 'off'
+		}
+	}
 ]);
